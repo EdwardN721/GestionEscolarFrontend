@@ -1,0 +1,68 @@
+<div class="container mx-auto p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-3xl font-bold text-gray-800">Categorias</h2>
+    <a routerLink="/categorias/nuevo"
+       class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded shadow transition duration-300 cursor-pointer">
+      + Nueva Categoria
+    </a>
+  </div>
+
+  @if (cargando()) {
+    <p class="text-blue-300">Cargando categorias.</p>
+  }
+
+  @if (errores()) {
+    <p class="text-red-500">{{ errores() }}</p>
+  }
+
+  @if (!cargando() && !errores()) {
+    <table class="min-w-full leading-normal">
+      <thead>
+      <tr class="bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+        <th class="px-5 py-3 border-b-2 border-gray-200">Id</th>
+        <th class="px-5 py-3 border-b-2 border-gray-200">Categoria</th>
+        <th class="px-5 py-3 border-b-2 border-gray-200">Descripción</th>
+        <th class="px-5 py-3 border-b-2 border-gray-200">Activo</th>
+        <th class="px-5 py-3 border-b-2 border-gray-200">Acciones</th>
+      </tr>
+      </thead>
+      <tbody>
+        @for (categoria of categorias(); track $index) {
+          <tr class="hover:bg-gray-50 transition duration-150 ease-in-out">
+            <td class="px-5 py-5 border-b border-gray-200 text-sm">
+                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                  {{ categoria.id }}
+                </span>
+            </td>
+            <td class="px-5 py-5 border-b border-gray-200 text-sm font-medium text-gray-900">
+              {{ categoria.nombre }}
+            </td>
+            <td class="px-5 py-5 border-b border-gray-200 text-sm text-gray-500">
+              <div class="flex flex-col">
+                <span>{{ categoria.descripcion }}</span>
+              </div>
+            </td>
+            <td class="px-5 py-5 border-b border-gray-200 text-sm text-gray-500">
+              <div class="flex flex-col">
+                @if(categoria.activo){
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Activo</span>
+                } @else {
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Inactivo</span>
+                }
+              </div>
+            </td>
+            <td class="px-5 py-5 border-b border-gray-200 text-sm">
+              <button class="text-blue-600 hover:text-blue-900">Editar</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="px-5 py-5 text-center text-gray-500">
+              No se encontraron resultados.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
