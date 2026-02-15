@@ -1,8 +1,15 @@
 export enum EnumEstadoSolicitud{
-  Generada = 0,
-  Vigente = 1,
-  Rechazado = 2,
-  Autorizado = 3,
-  Enviado = 4,
-  Dictamidado = 5
+  Generada = 'Generada',
+  Vigente = 'Vigente',
+  Rechazado = 'Rechazado',
+  Autorizado = 'Autorizado',
+  Enviado = 'Enviado',
+  Dictamidado = 'Dictamidado'
+}
+
+export enum EnumEstadoValidacion {
+  Cargado = 'Cargado',
+  Valido = 'Valido',
+  Invalido = 'Invalido',
+  Rechazado = 'Rechazado'
 }

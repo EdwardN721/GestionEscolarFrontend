@@ -1,0 +1,74 @@
+<div class="container mx-auto p-6">
+  <div class="mb-6">
+    <a routerLink="/solicitudes" class="text-blue-600 hover:underline">
+      &larr; Volver al listado
+    </a>
+  </div>
+
+  @if (cargando()) {
+    <div class="text-center p-10">
+      <p class="text-gray-500">Cargando detalles de la solicitud...</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+      {{ error() }}
+    </div>
+  }
+
+  @if (solicitud(); as sol) {
+    <div class="bg-white shadow-lg rounded-lg overflow-hidden mb-6">
+      <div class="bg-blue-600 px-6 py-4">
+        <h2 class="text-2xl font-bold text-white">
+          Solicitud: {{ sol.folio }}
+        </h2>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <p class="text-sm text-gray-500">Alumno</p>
+          <p class="font-semibold text-gray-800">{{ sol.nombre }} ({{ sol.matriculaAlumno }})</p>
+        </div>
+
+        <div>
+          <p class="text-sm text-gray-500">Servicio Solicitado</p>
+          <p class="font-semibold text-gray-800">{{ sol.nombreServicio }}</p>
+        </div>
+
+        <div>
+          <p class="text-sm text-gray-500">Fecha de Solicitud</p>
+          <p class="font-semibold text-gray-800">{{ sol.fechaSolicitud | date:'medium' }}</p>
+        </div>
+
+        <div>
+          <p class="text-sm text-gray-500">Estado</p>
+          <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+            {{ sol.estado }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="text-xl font-bold text-gray-800 mb-4">Documentos Adjuntos</h3>
+    <div class="bg-white shadow rounded-lg overflow-hidden">
+      <ul class="divide-y divide-gray-200">
+        @for (doc of sol.documentos; track doc.id) {
+          <li class="px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center">
+              <svg class="h-6 w-6 text-gray-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span class="text-sm font-medium text-gray-900">{{ doc.nombreOriginal }}</span>
+            </div>
+            <a [href]="doc.urlArchivo" target="_blank" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+              Descargar
+            </a>
+          </li>
+        } @empty {
+          <li class="px-6 py-4 text-gray-500 text-sm">No hay documentos adjuntos.</li>
+        }
+      </ul>
+    </div>
+  }
+</div>

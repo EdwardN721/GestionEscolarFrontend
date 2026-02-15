@@ -1,0 +1,61 @@
+<div class="container mx-auto p-6 max-w-2xl">
+  <div class="bg-white shadow-lg rounded-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Registrar Nuevo Alumno</h2>
+
+    @if (error()) {
+      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+        {{ error() }}
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="guardar()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <div class="col-span-1 md:col-span-2">
+          <label class="block text-gray-700 text-sm font-bold mb-2">Matrícula</label>
+          <input formControlName="matricula" type="text"
+                 class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                 [class.border-red-500]="form.get('matricula')?.invalid && form.get('matricula')?.touched">
+          @if (form.get('matricula')?.hasError('required') && form.get('matricula')?.touched) {
+            <span class="text-xs text-red-500">Campo requerido.</span>
+          }
+        </div>
+
+        <div>
+          <label class="block text-gray-700 text-sm font-bold mb-2">Nombre</label>
+          <input formControlName="nombre" type="text" class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-gray-700 text-sm font-bold mb-2">Primer Apellido</label>
+          <input formControlName="primerApellido" type="text" class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-gray-700 text-sm font-bold mb-2">Segundo Apellido</label>
+          <input formControlName="segundoApellido" type="text" class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-gray-700 text-sm font-bold mb-2">Teléfono</label>
+          <input formControlName="telefono" type="text" class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+
+        <div class="col-span-1 md:col-span-2">
+          <label class="block text-gray-700 text-sm font-bold mb-2">Correo Electrónico</label>
+          <input formControlName="email" type="email" class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end mt-8 space-x-4">
+        <a routerLink="/alumnos" class="text-gray-600 hover:text-gray-800 font-medium cursor-pointer">Cancelar</a>
+
+        <button type="submit"
+                [disabled]="form.invalid || guardando()"
+                class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded shadow transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+          {{ guardando() ? 'Guardando...' : 'Guardar Alumno' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

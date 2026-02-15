@@ -2,8 +2,8 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import { map } from 'rxjs/operators';
-import {Alumno, AlumnoDto, CrearAlumnoDto} from '../models/alumno.model';
-import {environment} from '../../../environments/environment.development';
+import {Alumno, AlumnoDto, CrearAlumnoDto} from '../../models/alumno.model';
+import {environment} from '../../../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root'

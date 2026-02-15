@@ -1,7 +1,7 @@
 import {Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
 import {HttpClient} from '@angular/common/http';
-import {CategoriaDto} from '../../models/catalogo.model';
+import {Categoria, CategoriaDto, CrearCategoriaDto} from '../../models/catalogo.model';
 import {environment} from '../../../../environments/environment.development';
 
 @Injectable({
@@ -15,6 +15,10 @@ export class CategoriaService {
 
   obtenerCategorias(): Observable<CategoriaDto[]> {
     return this.http.get<CategoriaDto[]>(this.apiUrl);
+  }
+
+  crearCategoria(categoria: CrearCategoriaDto): Observable<CategoriaDto>{
+    return this.http.post<CategoriaDto>(this.apiUrl, categoria);
   }
 
 }

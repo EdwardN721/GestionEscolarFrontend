@@ -1,18 +1,18 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {AlumnoService} from '../../../../core/services/alumno.service';
-import {combineLatest, debounceTime, Observable, startWith} from 'rxjs';
+import {Component, computed, inject, OnInit, signal} from '@angular/core';
+import {AlumnoService} from '../../../../core/services/alumno/alumno.service';
+import {debounceTime} from 'rxjs';
 import {Alumno} from '../../../../core/models/alumno.model';
-import {AsyncPipe, DatePipe} from '@angular/common';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {map} from 'rxjs/operators';
+import {toSignal} from '@angular/core/rxjs-interop';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-lista-alumnos',
   standalone: true,
   imports: [
-    AsyncPipe,
-    DatePipe,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    RouterLink
   ],
   templateUrl: './lista-alumnos.html',
   styleUrl: './lista-alumnos.css',
@@ -20,26 +20,45 @@ import {map} from 'rxjs/operators';
 export class ListaAlumnos implements OnInit {
   private alumnoService = inject(AlumnoService);
 
-  public searchControl = new FormControl('');
-  public vm$!: Observable<{ alumnos: Alumno[], loading: boolean }>;
+  alumnos = signal<Alumno[]>([]);
+  cargando = signal<boolean>(true);
+  error = signal<string | null>(null);
 
-  ngOnInit(): void {
-    const alumnos$ = this.alumnoService.obtenerAlumnos();
+  searchControl = new FormControl();
+  terminoBusqueda = toSignal(
+    this.searchControl.valueChanges.pipe(
+      debounceTime(500),
+      map(term => term?.toLocaleLowerCase() || ''),
+    ),
+    { initialValue: '' }
+  );
 
-    const searchTerm$ = this.searchControl.valueChanges.pipe(
-      startWith(''),
-      debounceTime(300), // Espera 300 ms a que termine de escribir
-      map(term => term?.toUpperCase() || '')
+  alumnosFiltrados = computed(() => {
+    const term = this.terminoBusqueda()
+    const lista = this.alumnos();
+
+    if (!term) return lista;
+
+    return lista.filter( a =>
+    a.fullName.toLowerCase().includes(term.toLowerCase()) ||
+    a.matricula.toLowerCase().includes(term.toLowerCase())
     );
+  });
 
-    this.vm$ = combineLatest([alumnos$, searchTerm$]).pipe(
-      map(([alumnos, term]) => {
-        const filtrados = alumnos.filter(alumno =>
-          alumno.fullName.toLowerCase().includes(term) ||
-          alumno.matricula.toLowerCase().includes(term)
-        );
-        return { alumnos: filtrados, loading: false };
-      })
-    );
+  ngOnInit() {
+    this.cargarAlumnos();
+  }
+
+  cargarAlumnos() {
+    this.alumnoService.obtenerAlumnos().subscribe({
+      next: (data) => {
+        this.alumnos.set(data);
+        this.cargando.set(false);
+      },
+      error: (error) => {
+        console.error("Error: ", error);
+        this.cargando.set(false);
+      }
+    })
   }
 }
