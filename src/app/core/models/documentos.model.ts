@@ -8,4 +8,7 @@ export interface DocumentoDto {
   urlArchivo: string;
   estadoValidacion: EnumEstadoValidacion; // <--- Referencia al Enum
   fechaCarga: string;
+  fechaRegistro: string;
+  fechaModificacion: string;
+  eliminado: boolean;
 }

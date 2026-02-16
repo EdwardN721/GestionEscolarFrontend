@@ -40,6 +40,8 @@ export class AlumnoService {
       email: dto.email,
       telefono: dto.telefono,
       fechaRegistro: new Date(dto.fechaRegistro),
+      eliminado: dto.eliminado,
+      fechaModificacion: new Date(dto.fechaModificacion),
     }
   }
 }

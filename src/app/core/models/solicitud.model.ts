@@ -26,4 +26,7 @@ export interface SolicitudDto extends CrearSolicitudDto {
   matriculaAlumno: string;
   nombreServicio: string;
   documentos:DocumentoDto[];
+  fechaRegistro: string;
+  fechaModificacion: string;
+  eliminado: boolean;
 }

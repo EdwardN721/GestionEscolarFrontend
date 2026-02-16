@@ -3,6 +3,7 @@ import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} fr
 import {CategoriaService} from '../../../../core/services/categoria/categoria.service';
 import {Router, RouterLink} from '@angular/router';
 import {CategoriaDto} from '../../../../core/models/catalogo.model';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-crear-categoria',
@@ -42,9 +43,17 @@ export class CrearCategoria {
 
     this.categoriaService.crearCategoria(categoriaNueva).subscribe({
       next: () => {
+        Swal.fire({
+          title: '¡Éxito!',
+          text: 'Categoria creada correctamente.',
+          icon: 'success',
+          confirmButtonText: 'Aceptar',
+          confirmButtonColor: '#2563EB',
+        })
         this.router.navigate(['/categorias']);
       },
       error: (err) => {
+        Swal.fire('Error', 'No se pudo crear la categoria.', 'error');
         console.error("Error: ", err);
         this.guardando.set(false);
         this.error.set("Ocurrió un error al intentar crear la categoria.");

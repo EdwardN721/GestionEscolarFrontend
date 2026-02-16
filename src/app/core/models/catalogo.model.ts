@@ -6,6 +6,9 @@ export interface CrearCategoriaDto {
 
 export interface CategoriaDto extends CrearCategoriaDto {
   id: string;
+  fechaRegistro: string;
+  fechaModificacion: string;
+  eliminado: boolean;
 }
 
 export interface Categoria {
@@ -13,4 +16,7 @@ export interface Categoria {
   nombre: string;
   descripcion: string;
   activo: boolean;
+  fechaRegistro: Date;
+  fechaModificacion: Date;
+  eliminado: boolean;
 }

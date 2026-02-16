@@ -10,6 +10,8 @@ export interface CrearAlumnoDto{
 export interface AlumnoDto extends CrearAlumnoDto{
   id: string,
   fechaRegistro: string;
+  fechaModificacion: string;
+  eliminado: boolean;
 }
 
 export interface Alumno {
@@ -19,4 +21,6 @@ export interface Alumno {
   email: string;
   telefono: string;
   fechaRegistro: Date;
+  fechaModificacion: Date;
+  eliminado: boolean;
 }

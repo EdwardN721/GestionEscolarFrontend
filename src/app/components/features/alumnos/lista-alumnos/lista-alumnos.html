@@ -23,7 +23,11 @@
     }
     @if (cargando()) {
       <div class="p-10 text-center text-blue-500">
-        Cargando alumnos...
+        <div class="animate-pulse space-y-4">
+          <div class="h-10 bg-gray-200 rounded w-full"></div>
+          <div class="h-10 bg-gray-200 rounded w-full"></div>
+          <div class="h-10 bg-gray-200 rounded w-full"></div>
+        </div>
       </div>
     } @else {
       <table class="min-w-full leading-normal">
@@ -32,6 +36,9 @@
           <th class="px-5 py-3 border-b-2 border-gray-200">Matrícula</th>
           <th class="px-5 py-3 border-b-2 border-gray-200">Nombre Completo</th>
           <th class="px-5 py-3 border-b-2 border-gray-200">Contacto</th>
+          <th class="px-5 py-3 border-b-2 border-gray-200">Registro</th>
+          <th class="px-5 py-3 border-b-2 border-gray-200">Modificación</th>
+          <th class="px-5 py-3 border-b-2 border-gray-200">Eliminado</th>
           <th class="px-5 py-3 border-b-2 border-gray-200">Acciones</th>
         </tr>
         </thead>
@@ -51,6 +58,19 @@
                   <span>{{ alumno.email }}</span>
                   <span class="text-xs text-gray-400">{{ alumno.telefono }}</span>
                 </div>
+              </td>
+              <td class="px-5 py-5 border-b border-gray-200 text-sm font-medium text-gray-900">
+                {{ alumno.fechaRegistro }}
+              </td>
+              <td class="px-5 py-5 border-b border-gray-200 text-sm font-medium text-gray-900">
+                {{ alumno.fechaModificacion }}
+              </td>
+              <td class="px-5 py-5 border-b border-gray-200 text-sm font-medium text-gray-900">
+                @if (!alumno.eliminado) {
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Activo</span>
+                } @else {
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Eliminado</span>
+                }
               </td>
               <td class="px-5 py-5 border-b border-gray-200 text-sm">
                 <button class="text-blue-600 hover:text-blue-900">Editar</button>

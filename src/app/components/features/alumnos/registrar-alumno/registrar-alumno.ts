@@ -3,6 +3,7 @@ import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/
 import {AlumnoService} from '../../../../core/services/alumno/alumno.service';
 import {Router, RouterLink} from '@angular/router';
 import {CrearAlumnoDto} from '../../../../core/models/alumno.model';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-registrar-alumno',
@@ -26,7 +27,7 @@ export class RegistrarAlumno {
     matricula: ['', [Validators.required, Validators.minLength(5)]],
     nombre: ['', [Validators.required]],
     primerApellido: ['', [Validators.required]],
-    segundoApellido: ['', [Validators.required]],
+    segundoApellido: ['',],
     email: ['', [Validators.required, Validators.email]],
     telefono: ['', [Validators.required]]
   });
@@ -44,9 +45,17 @@ export class RegistrarAlumno {
 
     this.alumnoService.registrarAlumno(alumnoNuevo).subscribe({
       next: () => {
+        Swal.fire({
+          title: '¡Éxito!',
+          text: 'Alumno registrado correctamente.',
+          icon: 'success',
+          confirmButtonText: 'Aceptar',
+          confirmButtonColor: '#2563EB',
+        })
         this.router.navigate(['/alumnos']);
       },
       error: (err) => {
+        Swal.fire('Error', 'No se pudo guardar el alumno.', 'error');
         console.error('Error: ', err);
         this.error.set("Ocurrió un error al intentar registrar el alumno.");
         this.guardando.set(false);
