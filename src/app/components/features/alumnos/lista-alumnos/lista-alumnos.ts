@@ -6,6 +6,7 @@ import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {map} from 'rxjs/operators';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {RouterLink} from '@angular/router';
+import {ConvertirFecha} from '../../../../shared/convertir-fecha';
 
 @Component({
   selector: 'app-lista-alumnos',
@@ -61,4 +62,6 @@ export class ListaAlumnos implements OnInit {
       }
     })
   }
+
+  protected readonly ConvertirFecha = ConvertirFecha;
 }

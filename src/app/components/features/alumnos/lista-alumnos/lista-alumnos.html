@@ -60,10 +60,10 @@
                 </div>
               </td>
               <td class="px-5 py-5 border-b border-gray-200 text-sm font-medium text-gray-900">
-                {{ alumno.fechaRegistro }}
+                {{ ConvertirFecha.CDMX(alumno.fechaRegistro) }}
               </td>
               <td class="px-5 py-5 border-b border-gray-200 text-sm font-medium text-gray-900">
-                {{ alumno.fechaModificacion }}
+                {{ ConvertirFecha.CDMX(alumno.fechaModificacion) }}
               </td>
               <td class="px-5 py-5 border-b border-gray-200 text-sm font-medium text-gray-900">
                 @if (!alumno.eliminado) {

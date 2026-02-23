@@ -1,0 +1,20 @@
+<div class="flex flex-col h-full py-4 px-4 bg-indigo-950 text-white">
+  <div class="flex items-center font-bold text-xl tracking-wider mb-8">
+    <span class="bg-white text-indigo-900 px-2 py-1 rounded mr-2">GE</span>
+    <span class="truncate">GestionEscolar</span>
+  </div>
+
+  <nav class="flex flex-col space-y-2">
+    @for (item of navItems; track item.route) {
+      <a [routerLink]="item.route"
+         routerLinkActive="bg-indigo-700 ring-1 ring-white/20"
+         [routerLinkActiveOptions]="{ exact: false }"
+         class="px-4 py-3 rounded-lg text-sm font-medium hover:bg-indigo-800 transition-all flex items-center gap-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="item.icon"></path>
+        </svg>
+        {{ item.label }}
+      </a>
+    }
+  </nav>
+</div>
